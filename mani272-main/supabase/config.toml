@@ -1,0 +1,22 @@
+project_id = "dojfmlraamhpwigjsigo"
+
+[functions.get-number-info]
+verify_jwt = false
+
+[functions.create-user]
+verify_jwt = false
+
+[functions.bootstrap-admin]
+verify_jwt = false
+
+[functions.update-bio]
+verify_jwt = false
+
+[functions.send-likes]
+verify_jwt = false
+
+[functions.get-aadhar-info]
+verify_jwt = false
+
+[functions.get-email-info]
+verify_jwt = false

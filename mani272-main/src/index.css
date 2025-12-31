@@ -1,0 +1,206 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    --background: 220 20% 6%;
+    --foreground: 200 20% 95%;
+
+    --card: 220 20% 10%;
+    --card-foreground: 200 20% 95%;
+
+    --popover: 220 20% 10%;
+    --popover-foreground: 200 20% 95%;
+
+    --primary: 185 100% 50%;
+    --primary-foreground: 220 20% 6%;
+
+    --secondary: 25 100% 55%;
+    --secondary-foreground: 220 20% 6%;
+
+    --muted: 220 15% 18%;
+    --muted-foreground: 200 10% 60%;
+
+    --accent: 280 80% 60%;
+    --accent-foreground: 220 20% 6%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 20% 18%;
+    --input: 220 20% 15%;
+    --ring: 185 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom gaming colors */
+    --neon-cyan: 185 100% 50%;
+    --neon-orange: 25 100% 55%;
+    --neon-purple: 280 80% 60%;
+    --neon-green: 150 100% 45%;
+    --neon-red: 0 100% 60%;
+    --neon-gold: 45 100% 55%;
+
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--accent)) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(var(--secondary)) 0%, hsl(var(--neon-red)) 100%);
+    --gradient-glass: linear-gradient(135deg, hsla(220, 20%, 15%, 0.8) 0%, hsla(220, 20%, 10%, 0.6) 100%);
+    --gradient-dark: linear-gradient(180deg, hsl(220 20% 8%) 0%, hsl(220 20% 4%) 100%);
+
+    /* Shadows */
+    --shadow-neon: 0 0 20px hsla(185, 100%, 50%, 0.5);
+    --shadow-neon-lg: 0 0 40px hsla(185, 100%, 50%, 0.4), 0 0 80px hsla(185, 100%, 50%, 0.2);
+    --shadow-card: 0 4px 30px hsla(0, 0%, 0%, 0.5);
+
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 200 20% 95%;
+    --sidebar-primary: 185 100% 50%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 200 20% 95%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 185 100% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 6%;
+    --foreground: 200 20% 95%;
+    --card: 220 20% 10%;
+    --card-foreground: 200 20% 95%;
+    --popover: 220 20% 10%;
+    --popover-foreground: 200 20% 95%;
+    --primary: 185 100% 50%;
+    --primary-foreground: 220 20% 6%;
+    --secondary: 25 100% 55%;
+    --secondary-foreground: 220 20% 6%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 200 10% 60%;
+    --accent: 280 80% 60%;
+    --accent-foreground: 220 20% 6%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 20% 18%;
+    --input: 220 20% 15%;
+    --ring: 185 100% 50%;
+    --sidebar-background: 220 20% 8%;
+    --sidebar-foreground: 200 20% 95%;
+    --sidebar-primary: 185 100% 50%;
+    --sidebar-primary-foreground: 220 20% 6%;
+    --sidebar-accent: 220 15% 15%;
+    --sidebar-accent-foreground: 200 20% 95%;
+    --sidebar-border: 220 20% 18%;
+    --sidebar-ring: 185 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-rajdhani;
+    background: var(--gradient-dark);
+  }
+
+  /* Safe area for mobile devices with notch/home indicator */
+  .safe-area-pb {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@layer utilities {
+  .font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-rajdhani {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .glass {
+    background: var(--gradient-glass);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(185, 100%, 50%, 0.1);
+  }
+
+  .glass-card {
+    background: hsla(220, 20%, 12%, 0.8);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsla(185, 100%, 50%, 0.15);
+    box-shadow: var(--shadow-card);
+  }
+
+  .neon-text {
+    text-shadow: 0 0 10px hsl(var(--primary)), 0 0 20px hsl(var(--primary)), 0 0 40px hsl(var(--primary));
+  }
+
+  .neon-border {
+    box-shadow: var(--shadow-neon), inset 0 0 20px hsla(185, 100%, 50%, 0.1);
+  }
+
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .animate-pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .animate-scan {
+    animation: scan 2s linear infinite;
+  }
+
+  .grid-bg {
+    background-image: 
+      linear-gradient(hsla(185, 100%, 50%, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsla(185, 100%, 50%, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 20px hsla(185, 100%, 50%, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 40px hsla(185, 100%, 50%, 0.7), 0 0 60px hsla(185, 100%, 50%, 0.4);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes scan {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 100%;
+  }
+}
+
+@keyframes gradient-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
